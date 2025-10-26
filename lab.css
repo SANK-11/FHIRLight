@@ -1,0 +1,121 @@
+
+#lab-metrics-container {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  
+  .lab-section-title {
+    color: #32127A;
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-size: 22px;
+  }
+  
+  .lab-reference-note {
+    text-align: right;
+    font-size: 10px;
+    margin-bottom: 20px;
+    color: #666;
+  }
+  
+  .lab-controls {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  
+  
+  #lab-time-range:hover {
+    background: linear-gradient(135deg, #e0e0e0, #cccccc);
+  }
+  
+  .lab-dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    margin: 0 auto;
+    justify-content: center;
+  }
+  
+  .lab-panel {
+    background: #fdfdfd;
+    color: #333;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: all 0.5s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .lab-panel:hover {
+    transform: scale(1.02);
+  }
+  
+  .lab-panel h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 18px;
+    color: #32127A;
+  }
+  
+  .lab-value {
+    font-size: 22px;
+    margin: 10px 0;
+    font-weight: bold;
+  }
+  
+  .lab-change {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  
+  .lab-increase {
+    color: red;
+  }
+  
+  .lab-decrease {
+    color: green;
+  }
+  
+  .lab-tooltip {
+    position: absolute;
+    background: white;
+    color: black;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    pointer-events: none;
+    font-size: 12px;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+  
+  .lab-error-message {
+    color: #B3446C;
+    text-align: center;
+    padding: 20px;
+    font-size: 16px;
+  }
+  
+  .lab-panel svg {
+    width: 100%;
+    height: auto;
+    margin-top: auto;
+    border-radius: 8px;
+    background: #fafafa;
+  }
+  
+  @media (max-width: 768px) {
+    .lab-dashboard {
+      grid-template-columns: 1fr;
+    }
+    
+    .lab-panel {
+      max-width: 100%;
+    }
+  }

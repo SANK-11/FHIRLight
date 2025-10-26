@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard</title>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/shepherd.js@13.0.0/dist/esm/shepherd.mjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://abhisheksinghdhadwal.github.io/FHIRLightPatientLoader/FHIRLightPatientLoader.js"></script>
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="lab.css">
+    <link rel="stylesheet" href="pathway.css">
+    <link rel="stylesheet" href="gauge.css">
+    <link rel="stylesheet" href="vitals_dashboard_container.css">
+    <link rel="stylesheet" href="encounters.css">
+    <link rel="stylesheet" href="tutorial.css">
+    <script src="main.js"></script>
+    <script src="lab.js"></script>
+    <script src="pathway.js"></script>
+    <script src="gauge.js"></script>
+    <script src="vitals_dashboard_container.js"></script>
+    <script src="encounters.js"></script>
+    <script src="perEncounter.js"></script>
+    <script type="module" src="tutorial.js"></script>
+    
+    
+    
+</head>
+<body>
+    <div class="top-header">
+        <h1>FHIRLight</h1>
+        <div class="dropdown-container">
+            <select id="patient-dropdown" class="dropdown">
+                <option value="" disabled selected>Select a patient</option>
+            </select>
+        </div>
+        <button id="tutorial-btn" >Show Tutorial</button>
+    </div>
+
+    <div class="sidebar">
+        <div id="patient-view">
+            <button id="patient-view-btn" class="sidebar-btn">Patient View</button>
+        </div>
+        <div id="global-view">
+            <button id="global-view-btn" class="sidebar-btn">Global View</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+
+            
+            <div id="patient-info-container">
+            <div class="patient-details-container"></div>
+            </div>
+        <div id="vitals-dashboard">
+            <h3 class="section-title">Patient Vitals Dashboard</h3>
+            
+            <div class="vitals-control-bar">
+                <div>
+                    <label>Vital Attribute:</label> 
+                    <select id="attribute-select">
+                        <option value="heartRate">Heart Rate</option>
+                        <option value="respRate">Respiratory Rate</option>
+                        <option value="systolicBP">Systolic BP</option>
+                        <option value="diastolicBP">Diastolic BP</option>
+                        <option value="bmi">BMI</option>
+                        <option value="weight">Weight</option>
+                        <option value="height">Height</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Time Range:</label> 
+                    <select id="time-range-select">
+                        <option value="all">All Time</option>
+                        <option value="6m">Last 6 Months</option>
+                        <option value="3m">Last 3 Months</option>
+                        <option value="1m">Last 1 Month</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="vitals-container">
+                <div class="vitals-left">
+                    <div class="gauge-title">Average All Time</div>
+                    <svg id="gauge" class="gauge"></svg>
+                    <div class="vitals-cards">
+                        <div class="vitals-card" id="bmi-card"></div>
+                        <div class="vitals-card" id="weight-card"></div>
+                        <div class="vitals-card" id="height-card"></div>
+                    </div>
+                </div>
+        
+                <div class="vitals-right">
+                    <svg id="line-chart"></svg>
+                </div>
+            </div>
+        </div>
+        <div id="lab-metrics-container">
+            <h3 class="section-title">Patient Health Metrics Visualization</h3>
+            <div class="lab-reference-note">* Reference ranges vary by test</div>
+
+            <div class="lab-controls">
+                <select id="lab-time-range" onchange="updateLabDashboard()">
+                    <option value="all">All Time</option>
+                    <option value="1y">Last Year</option>
+                    <option value="6m">Last 6 Months</option>
+                </select>
+            </div>
+
+            <div id="lab-dashboard" class="lab-dashboard"></div>
+            <div id="lab-tooltip" class="lab-tooltip"></div>
+        </div>
+        <div id="pathways-container">
+            <h3 class="pathways-section-title">Diagnostic Pathways Overview</h3>
+            <div id="pathways-chart"></div>
+        </div>
+        <div id="risk-dashboard">
+            <h3 class="risk-section-title">Clinical Risk & Health Dashboard</h3>
+            <div id="dashboard"></div>
+        </div>
+        <div id="all-timeline-container">
+            <h3 class="pathways-section-title">Patient Encounter Timeline</h3>
+
+        <div class="controls">
+            <select id="year-range-dropdown">
+                <option value="all">All Years</option>
+                <option value="1">Last Year</option>
+                <option value="2">Last 2 Years</option>
+                <option value="5">Last 5 Years</option>
+                <option value="10">Last 10 Years</option>
+            </select>
+        </div>
+        <div id="timeline-scroll-wrapper" style="overflow-x: auto; width: 100%;">
+            <div id="year-header"></div>
+
+        <div id="timeline-container"></div>
+        </div>
+        <div id="per-encounter-container" style="margin-top: 40px; display: none;">
+            <h3 class="section-title">Encounter Details</h3>
+            <div id="encounter-info"></div>
+           
+            <div id="encounter-timeline-container"></div>
+          </div>
+        </div>
+
+    </div>
+</body>
+</html>

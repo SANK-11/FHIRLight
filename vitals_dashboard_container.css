@@ -1,0 +1,154 @@
+#vitals-dashboard {
+    background: white;
+    border-radius: 10px;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.vitals-control-bar {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 0 20px;
+}
+
+.vitals-control-bar label {
+    color: #32127A;
+    font-weight: 500;
+    margin-right: 8px;
+}
+
+.vitals-control-bar select {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #c3cfe2;
+    outline: none;
+    font-size: 14px;
+    color: #32127A;
+    background-color: white;
+    transition: all 0.3s ease;
+}
+
+.vitals-control-bar select:hover, 
+.vitals-control-bar select:focus {
+    border-color: #B3446C;
+    box-shadow: 0 0 5px rgba(179, 68, 108, 0.3);
+}
+
+.vitals-container {
+    display: flex;
+    max-width: 100%;
+    min-height: 500px;
+    margin: auto;
+    gap: 20px;
+    padding-bottom: 20px;
+    align-items: flex-start;
+}
+
+.vitals-left, .vitals-right {
+    background: rgba(250, 250, 252, 0.9);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.vitals-left {
+    flex: 0 0 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.gauge {
+    width: 280px;
+    height: 200px;
+    border-radius: 10px;
+}
+
+.gauge-title {
+    font-size: 18px;
+    color: #32127A;
+    margin-top: -5px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.vitals-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.vitals-card {
+    background: #f5f7fa;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vitals-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.vitals-card h2 {
+    margin: 8px 0;
+    color: #B3446C;
+    font-size: 18px;
+}
+
+.vitals-card p {
+    margin: 0;
+    color: #555;
+    font-size: 13px;
+}
+
+.vitals-right {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#line-chart {
+    width: 100%;
+    height: 485px;
+}
+
+.tooltip {
+    position: absolute;
+    background: white;
+    color: #32127A;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+    z-index: 10;
+}
+
+.vitals-card-heading {
+    background: transparent;
+    padding: 4px;
+    border-radius: 4px;
+    margin-top: 5px;
+}
+
+@media (max-width: 1000px) {
+    .vitals-container {
+        flex-direction: column;
+    }
+    
+    .vitals-left {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+}

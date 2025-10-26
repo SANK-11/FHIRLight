@@ -1,0 +1,55 @@
+<!-- Expects all patients to be in const _patient_bundle_location (adhadwal.js) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinical Dashboard</title>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/shepherd.js@13.0.0/dist/esm/shepherd.mjs"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://abhisheksinghdhadwal.github.io/FHIRLightPatientLoader/FHIRLightPatientLoader.js"></script>
+  <link rel="stylesheet" href="global.css">
+  <script type="module" src="tutorial.js"></script>
+  <link rel="stylesheet" href="tutorial.css">
+</head>
+<body>
+    <div class="top-header">
+        <h1>FHIRLight</h1>
+        <div class="dropdown-container">
+            <select id="patient-dropdown" class="dropdown">
+                <option value="" disabled selected>Select a patient</option>
+            </select>
+        </div>
+        <button id="tutorial-btn" >Show Tutorial</button>
+    </div>
+
+    <div class="sidebar">
+        <div id="patient-view">
+            <button id="patient-view-btn" class="sidebar-btn">Patient View</button>
+        </div>
+        <div id="global-view">
+            <button id="global-view-btn" class="sidebar-btn">Global View</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div id="patient-info-container">
+            <div class="patient-details-container"></div>
+        </div>
+        <h1 class="section-title">Clinical Risk & Health Dashboard</h1>
+        <div id="dashboard"></div>
+        
+        <h2 class="section-title">Top 10 Active Conditions</h2>
+        <div id="condition-chart-container">
+          
+          <div id="condition-chart"></div>
+        </div>
+      
+        <h2 class="section-title">Latest Vitals Overview (per patient)</h2>
+        <div id="vitals-chart"></div>
+      
+        <div class="tooltip" id="tooltip"></div>
+    </div>
+    <script defer src="global.js"></script>
+</body>
+</html>
